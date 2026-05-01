@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-wanna-gold: #D4AF37;
+  --color-wanna-rose: #E57399;
+  --color-wanna-mint: #B2D8D8;
+  --color-wanna-pink: #FFD1DC;
+  --color-wanna-gold-dark: #A67C00;
+  
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", serif;
+}
+
+@layer base {
+  body {
+    @apply bg-fixed bg-no-repeat bg-cover text-[#4A4A4A] antialiased relative min-h-screen;
+    background-image: linear-gradient(135deg, #B2D8D8 0%, #FFD1DC 100%);
+  }
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: twinkle var(--duration) infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.2); }
+}
+
+.glass-card {
+  @apply bg-white/40 backdrop-blur-[10px] rounded-2xl overflow-hidden shadow-sm transition-all duration-300 border border-wanna-gold/30;
+}
+
+.glass-card:hover {
+  @apply -translate-y-1 shadow-[0_10px_20px_rgba(229,115,153,0.2)] border-wanna-gold;
+}
+
+.gold-text {
+  @apply text-wanna-gold-dark;
+}
+
+.rose-text {
+  @apply text-wanna-rose;
+}
+
+.wanna-gradient-text {
+  @apply bg-clip-text text-transparent bg-linear-to-r from-wanna-gold-dark via-wanna-rose to-wanna-gold-dark;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-wanna-fade {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
